@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Anjali Enterprises
 
-## Getting Started
+A responsive door and window catalogue built with **Next.js, React, TypeScript and Tailwind CSS**. Customers can search by product name or SKU, compare designs and prepare an enquiry in WhatsApp.
 
-First, run the development server:
+## Try it locally
+
+From the repository root, with Node.js 22 and npm installed, run
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3005](http://localhost:3005). The catalogue uses [local product data](./src/lib/mockData.ts), so you can explore it without database credentials.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Explore the customer journey
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Page | What to try | Source |
+| --- | --- | --- |
+| Home | Browse featured products and categories | [Home page](./src/app/page.tsx) |
+| Catalogue | Search by SKU, filter doors or windows, and sort by rating or recency | [Filtering and sorting](./src/app/catalogue/page.tsx) |
+| Product | Inspect an individual design | [Product routes](./src/app/product) |
+| Contact | Review how the form prepares a WhatsApp message | [Enquiry flow](./src/app/contact/page.tsx) |
 
-## Learn More
+## Development
 
-To learn more about Next.js, take a look at the following resources:
+- `npm run lint` runs ESLint.
+- `npm run build` creates a production build.
+- `npm start` serves the production build after a successful build.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The [Supabase setup guide](./DATABASE_SETUP.md) describes a possible database schema. The current catalogue reads from the local data module.
